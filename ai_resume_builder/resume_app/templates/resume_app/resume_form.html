@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Form</title>
+</head>
+<body>
+
+<h2>Enter Resume Details</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- keep selected template -->
+    <input type="hidden" name="template" value="{{ template }}">
+
+    <h3>Basic Info</h3>
+    <input name="name" placeholder="Full Name"><br>
+    <input name="role" placeholder="Role"><br>
+    <input name="email" placeholder="Email"><br>
+    <input name="phone" placeholder="Phone"><br>
+    <input name="address" placeholder="Address"><br>
+    <input name="website" placeholder="Website"><br>
+
+    <h3>Summary</h3>
+    <textarea name="summary"></textarea>
+
+    <h3>Education</h3>
+    <input name="edu1_degree" placeholder="Degree"><br>
+    <input name="edu1_college" placeholder="College"><br>
+    <input name="edu1_year" placeholder="Year"><br>
+
+    <input name="edu2_degree" placeholder="Degree"><br>
+    <input name="edu2_college" placeholder="College"><br>
+    <input name="edu2_year" placeholder="Year"><br>
+
+    <h3>Skills</h3>
+    <input name="skill1"><br>
+    <input name="skill2"><br>
+    <input name="skill3"><br>
+    <input name="skill4"><br>
+
+    <h3>Languages</h3>
+    <input name="lang1"><br>
+    <input name="lang2"><br>
+    <input name="lang3"><br>
+
+    <h3>Experience</h3>
+
+    <h4>Job 1</h4>
+    <input name="job1_company" placeholder="Company"><br>
+    <input name="job1_role" placeholder="Role"><br>
+    <input name="job1_year" placeholder="Years"><br>
+    <input name="job1_point1" placeholder="Point 1"><br>
+    <input name="job1_point2" placeholder="Point 2"><br>
+
+    <h4>Job 2</h4>
+    <input name="job2_company"><br>
+    <input name="job2_role"><br>
+    <input name="job2_year"><br>
+    <input name="job2_point1"><br>
+    <input name="job2_point2"><br>
+
+    <h4>Job 3</h4>
+    <input name="job3_company"><br>
+    <input name="job3_role"><br>
+    <input name="job3_year"><br>
+    <input name="job3_point1"><br>
+    <input name="job3_point2"><br>
+
+    <br><br>
+    <button type="submit">Generate Resume</button>
+
+</form>
+
+</body>
+</html>

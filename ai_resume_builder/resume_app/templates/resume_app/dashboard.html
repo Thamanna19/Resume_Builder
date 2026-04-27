@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Template - AI Resume Builder</title>
+    <style>
+        /* General styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* Header styling */
+        h2 {
+            color: #1e293b;
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            position: relative;
+            font-weight: 700;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Template grid container */
+        .templates-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 3rem;
+        }
+
+        /* Template card */
+        .template-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .template-preview {
+            height: 350px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-preview::before {
+            content: 'Template Preview';
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .template-name {
+            padding: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+            color: #1e293b;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        /* CTA button */
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .templates-container {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+            
+            .template-preview {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1.5rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+                margin-bottom: 2rem;
+            }
+            
+            .cta-button {
+                padding: 0.9rem 2rem;
+                font-size: 1rem;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Choose Resume Template</h2>
+    
+    <div class="templates-container">
+
+    <div class="template-card">
+        <div class="template-preview">Template 1</div>
+        <div class="template-name">Modern Professional</div>
+        <a href="{% url 'resume_form' %}?template=template1" class="cta-button">Use</a>
+    </div>
+
+    <div class="template-card">
+        <div class="template-preview">Template 2</div>
+        <div class="template-name">Clean Layout</div>
+        <a href="{% url 'resume_form' %}?template=template2" class="cta-button">Use</a>
+    </div>
+
+</div>    
+    <a href="{% url 'resume_form' %}" class="cta-button">Select Template & Build Resume</a>
+</body>
+</html>

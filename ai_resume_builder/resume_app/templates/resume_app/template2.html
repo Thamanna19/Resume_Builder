@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: #f2f2f2;
+            color: #333;
+        }
+
+        .container {
+            width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 40px;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            border-top: 2px solid #999;
+            border-bottom: 2px solid #999;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+
+        .name {
+            font-size: 36px;
+            letter-spacing: 5px;
+            font-weight: bold;
+        }
+
+        .role {
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: #777;
+            margin-top: 10px;
+        }
+
+        /* MAIN GRID */
+        .main {
+            display: flex;
+        }
+
+        .left {
+            width: 35%;
+            padding-right: 20px;
+            border-right: 2px solid #ccc;
+        }
+
+        .right {
+            width: 65%;
+            padding-left: 30px;
+        }
+
+        h2 {
+            font-size: 16px;
+            letter-spacing: 3px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .item {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        .year {
+            float: right;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="name">{{ name }}</div>
+        <div class="role">{{ role }}</div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- LEFT -->
+        <div class="left">
+
+            <div class="section">
+                <h2>CONTACT</h2>
+                <p>{{ phone }}</p>
+                <p>{{ email }}</p>
+                <p>{{ address }}</p>
+                <p>{{ website }}</p>
+            </div>
+
+            <div class="section">
+                <h2>EDUCATION</h2>
+                <div class="item">
+                    <strong>{{ edu1_degree }}</strong><br>
+                    {{ edu1_college }}<br>
+                    {{ edu1_year }}
+                </div>
+
+                <div class="item">
+                    <strong>{{ edu2_degree }}</strong><br>
+                    {{ edu2_college }}<br>
+                    {{ edu2_year }}
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>SKILLS</h2>
+                <ul>
+                    <li>{{ skill1 }}</li>
+                    <li>{{ skill2 }}</li>
+                    <li>{{ skill3 }}</li>
+                    <li>{{ skill4 }}</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>LANGUAGES</h2>
+                <ul>
+                    <li>{{ lang1 }}</li>
+                    <li>{{ lang2 }}</li>
+                    <li>{{ lang3 }}</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right">
+
+            <div class="section">
+                <h2>PROFILE SUMMARY</h2>
+                <p>{{ summary }}</p>
+            </div>
+
+            <div class="section">
+                <h2>WORK EXPERIENCE</h2>
+
+                <div class="item">
+                    <strong>{{ job1_company }}</strong>
+                    <span class="year">{{ job1_year }}</span><br>
+                    {{ job1_role }}
+                    <ul>
+                        <li>{{ job1_point1 }}</li>
+                        <li>{{ job1_point2 }}</li>
+                    </ul>
+                </div>
+
+                <div class="item">
+                    <strong>{{ job2_company }}</strong>
+                    <span class="year">{{ job2_year }}</span><br>
+                    {{ job2_role }}
+                    <ul>
+                        <li>{{ job2_point1 }}</li>
+                        <li>{{ job2_point2 }}</li>
+                    </ul>
+                </div>
+
+                <div class="item">
+                    <strong>{{ job3_company }}</strong>
+                    <span class="year">{{ job3_year }}</span><br>
+                    {{ job3_role }}
+                    <ul>
+                        <li>{{ job3_point1 }}</li>
+                        <li>{{ job3_point2 }}</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

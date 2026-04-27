@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+        }
+
+        /* LEFT SIDE */
+        .left {
+            width: 30%;
+            background: #2f3b4c;
+            color: white;
+            padding: 30px;
+        }
+
+        .profile img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        h2 {
+            border-bottom: 1px solid #aaa;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+
+        /* RIGHT SIDE */
+        .right {
+            width: 70%;
+            padding: 40px;
+            background: #f4f4f4;
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .role {
+            color: gray;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .job {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LEFT -->
+    <div class="left">
+        <div class="profile">
+            {% if profile_image %}
+                <img src="{{ profile_image }}" alt="Profile">
+            {% endif %}
+        </div>
+
+        <h2>Contact</h2>
+        <p>Phone: {{ phone }}</p>
+        <p>Email: {{ email }}</p>
+        <p>Address: {{ address }}</p>
+
+        <h2>Education</h2>
+        <p>{{ edu1_degree }} - {{ edu1_college }} ({{ edu1_year }})</p>
+        {% if edu2_degree %}
+            <p>{{ edu2_degree }} - {{ edu2_college }} ({{ edu2_year }})</p>
+        {% endif %}
+
+        <h2>Skills</h2>
+        <ul>
+            {% if skill1 %}<li>{{ skill1 }}</li>{% endif %}
+            {% if skill2 %}<li>{{ skill2 }}</li>{% endif %}
+            {% if skill3 %}<li>{{ skill3 }}</li>{% endif %}
+            {% if skill4 %}<li>{{ skill4 }}</li>{% endif %}
+        </ul>
+
+        <h2>Languages</h2>
+        <ul>
+            {% if lang1 %}<li>{{ lang1 }}</li>{% endif %}
+            {% if lang2 %}<li>{{ lang2 }}</li>{% endif %}
+            {% if lang3 %}<li>{{ lang3 }}</li>{% endif %}
+        </ul>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+        <div class="name">{{ name }}</div>
+        <div class="role">{{ role }}</div>
+
+        <p>{{ summary }}</p>
+
+        <div class="section">
+            <h2>Experience</h2>
+
+            <!-- Job 1 -->
+            {% if job1_company %}
+            <div class="job">
+                <strong>{{ job1_role }}</strong><br>
+                {{ job1_company }} ({{ job1_year }})
+                <ul>
+                    <li>{{ job1_point1 }}</li>
+                    <li>{{ job1_point2 }}</li>
+                </ul>
+            </div>
+            {% endif %}
+
+            <!-- Job 2 -->
+            {% if job2_company %}
+            <div class="job">
+                <strong>{{ job2_role }}</strong><br>
+                {{ job2_company }} ({{ job2_year }})
+                <ul>
+                    <li>{{ job2_point1 }}</li>
+                    <li>{{ job2_point2 }}</li>
+                </ul>
+            </div>
+            {% endif %}
+
+            <!-- Job 3 -->
+            {% if job3_company %}
+            <div class="job">
+                <strong>{{ job3_role }}</strong><br>
+                {{ job3_company }} ({{ job3_year }})
+                <ul>
+                    <li>{{ job3_point1 }}</li>
+                    <li>{{ job3_point2 }}</li>
+                </ul>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
